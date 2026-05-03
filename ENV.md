@@ -12,6 +12,18 @@ This project was run on NYU HPC Cloud Bursting through Open OnDemand using the `
 - Dataset: `polymathic-ai/active_matter`
 - Experiment tracking: Weights & Biases
 
+## Parameter count
+
+Trained from scratch; total well under the 100M cap.
+
+| Component | Parameters |
+|-----------|------------|
+| Encoder (`ConvEncoder`) | 9,969,377 |
+| Predictor (`ConvPredictor`) | 13,124,608 |
+| **Total** | **23,093,985** |
+
+Numbers come from `physics_jepa.utils.model_summary` and are printed at the start of every training run (search the run logs for `num encoder parameters`). Only the encoder is used for downstream evaluation; the predictor is discarded after self-supervised pre-training.
+
 ## 1. Create the Conda Environment
 
 From an NYU HPC terminal:

@@ -1,7 +1,4 @@
 # Active Matter Representation Learning
-CSCI-GA 2572 Deep Learning — Spring 2026
-
-Self-supervised representation learning on the `active_matter` subset of [The Well](https://huggingface.co/datasets/polymathic-ai/active_matter). A JEPA-style encoder is trained from scratch with no access to the physical parameter labels (α, ζ); the frozen encoder is then evaluated by linear probing and kNN regression against the normalized labels.
 
 For environment setup and reproduction commands, see [ENV.md](ENV.md).
 
@@ -46,25 +43,6 @@ active-matter-representation/
 | [configs/dataset/active_matter.yaml](configs/dataset/active_matter.yaml) | Dataset defaults |
 | [configs/model/conv_small.yaml](configs/model/conv_small.yaml) | Encoder/predictor architecture defaults |
 | [configs/ft/linear.yaml](configs/ft/linear.yaml) | Linear probe defaults |
-
----
-
-## Dataset
-
-Each .hdf5 file in `train/`, `valid/`, `test/` corresponds to one (α, ζ) parameter combination, with 5 trajectories of 81 timesteps at 256×256 resolution.
-
-**11 input channels:**
-
-| Index | Field | Source |
-|-------|-------|--------|
-| 0 | Concentration | `t0_fields/concentration` |
-| 1–2 | Velocity (x, y) | `t1_fields/velocity` |
-| 3–6 | Orientation tensor D | `t2_fields/D` (2×2 flattened) |
-| 7–10 | Strain-rate tensor E | `t2_fields/E` (2×2 flattened) |
-
-**Labels (withheld during SSL):** α (5 values), ζ (9 values), 45 unique combinations.
-
-**Sampling.** Sliding windows of `2 × num_frames + gap_frames` per trajectory; context = first `num_frames`, target = last `num_frames`, with `gap_frames` between. Random 256→224 spatial crop and random H/V flips during training; center crop and no flips during eval.
 
 ---
 
