@@ -92,14 +92,3 @@ Slurm submission:
 ```bash
 sbatch scripts/slurm/run_upgraded_jepa_seed.sbatch
 ```
-
----
-
-## Rules Compliance
-
-- Trained from scratch — no pretrained weights of any kind.
-- Only the `active_matter` training split is used for representation learning.
-- Physical parameter labels (α, ζ) are not exposed to the encoder during SSL.
-- Validation split used only for model selection; test split reserved for final evaluation.
-- Frozen encoder evaluated only with a single linear layer and kNN regression — no MLPs, no attentive pooling.
-- Total parameter count is under 100M (see report for breakdown).
