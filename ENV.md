@@ -159,6 +159,7 @@ The final reported model used:
 - Training-time checkpoints saved to `./checkpoints/upgraded-jepa/` (per `out_path` in the train config)
 - The final reported encoder checkpoint is bundled at `checkpoints/final/ConvEncoder_29.pth`, with the exact training config preserved at `checkpoints/final/config.yaml`
 - Slurm jobs used `#SBATCH --requeue` for spot-instance recovery
+- CUDA / cuDNN determinism flags (`cudnn.deterministic`, `use_deterministic_algorithms`) were not set during training. Seeds for `random`, `numpy`, and `torch` are fixed via `cfg.seed`, so run-level reproducibility is enforced, but bitwise reproducibility across hardware or driver versions is not guaranteed.
 
 ## 8. Run Linear Probe Evaluation
 
