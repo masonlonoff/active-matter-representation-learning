@@ -9,12 +9,13 @@ wandb/
 
 checkpoints/**
 !checkpoints/final/
-!checkpoints/final/ConvEncoder*.pth
+!checkpoints/final/**
 
 *.pt
 *.ckpt
 *.h5
 *.hdf5
+!checkpoints/final/*.pth
 
 !data/stats/
 !data/stats/*.json
