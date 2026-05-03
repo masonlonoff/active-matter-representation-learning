@@ -14,7 +14,7 @@ This project was run on NYU HPC Cloud Bursting through Open OnDemand using the `
 
 ## 1. Create the Conda Environment
 
-From an NYU HPC terminal or Jupyter terminal:
+From an NYU HPC terminal:
 
 ```bash
 cd /scratch/$USER
@@ -143,17 +143,18 @@ The final reported model used:
 - Objective: JEPA / latent prediction
 - Labels during SSL training: not used
 - Mixed precision: not used in the final reported run
-- Checkpoints saved to `/scratch/$USER` / project checkpoint directory
+- Training-time checkpoints saved to `./checkpoints/upgraded-jepa/` (per `out_path` in the train config)
+- The final reported encoder checkpoint is bundled at `checkpoints/final/ConvEncoder_29.pth`, with the exact training config preserved at `checkpoints/final/config.yaml`
 - Slurm jobs used `#SBATCH --requeue` for spot-instance recovery
 
 ## 8. Run Linear Probe Evaluation
 
-The encoder is frozen during evaluation. Use the final saved encoder checkpoint path in place of `<path_to_final_encoder_checkpoint.pth>`.
+The encoder is frozen during evaluation. The final reported encoder checkpoint is bundled at `checkpoints/final/ConvEncoder_29.pth`.
 
 ```bash
 python -u -m physics_jepa.finetune \
   configs/eval_upgraded_linear.yaml \
-  --trained_model_path <path_to_final_encoder_checkpoint.pth>
+  --trained_model_path checkpoints/final/ConvEncoder_29.pth
 ```
 
 This does two things:
@@ -184,6 +185,10 @@ The current `eval_knn.py` and `BaseFinetuner.get_embeddings()` only handle train
 Once those changes are in, the test-eval command becomes:
 
 ```bash
+python -u -m physics_jepa.finetune \
+  configs/eval_upgraded_linear.yaml \
+  --trained_model_path checkpoints/final/ConvEncoder_29.pth
+
 python scripts/eval_knn.py \
   --embeddings_dir ./embeddings/upgraded \
   --eval_split test \
