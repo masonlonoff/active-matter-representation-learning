@@ -49,20 +49,6 @@ active-matter-representation/
 
 ---
 
-## Method Summary
-
-The final model improves over a JEPA baseline along five axes:
-
-1. **EMA target encoder.** Target branch is a momentum-updated copy of the online encoder with stop-gradient; momentum follows a cosine schedule (0.996 → 0.999). Replaces the shared-encoder design where VICReg alone was preventing collapse.
-2. **Wider channels.** Encoder dims `[32, 64, 128, 256, 256]` (vs `[16, 32, 64, 128, 128]` baseline) — still well under the 100M parameter cap.
-3. **Temporal preservation.** With `preserve_temporal: true`, the final downsample uses stride `(1,2,2)` instead of `(2,2,2)`, keeping a length-2 time axis through to the predictor. The predictor switches to Conv3d. Critical for ζ, which manifests through orientation-tensor dynamics over time.
-4. **Per-channel z-score normalization** using training-split stats from [data/stats/train_stats.json](data/stats/train_stats.json). Concentration std is ~200× smaller than velocity std; without proper normalization the network ignores it.
-5. **Rebalanced VICReg coefficients.** `sim=10, std=25, cov=1` — with EMA handling collapse structurally, similarity gets more weight.
-
-Attentive-pooling and MLP heads were removed from the codebase to prevent accidental rule violation; only a single linear layer and kNN are used for evaluation.
-
----
-
 ## Dataset
 
 Each .hdf5 file in `train/`, `valid/`, `test/` corresponds to one (α, ζ) parameter combination, with 5 trajectories of 81 timesteps at 256×256 resolution.
@@ -91,8 +77,9 @@ Full setup is in [ENV.md](ENV.md). The minimal pipeline:
 python -m physics_jepa.train_jepa configs/train_physics_jepa_upgraded.yaml
 
 # 2. Linear probe — also extracts and saves frozen embeddings
-python -u -m physics_jepa.finetune configs/eval_upgraded_linear.yaml \
-    --trained_model_path checkpoints/final/ConvEncoder_29.pth
+python -u -m physics_jepa.finetune \
+    --trained_model_path checkpoints/final/ConvEncoder_29.pth \
+    configs/eval_upgraded_linear.yaml
 
 # 3. kNN regression on the saved embeddings from step 2
 python scripts/eval_knn.py \
