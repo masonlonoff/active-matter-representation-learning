@@ -1,0 +1,2724 @@
+dataset:
+  name: active_matter
+  num_frames: 8
+  num_frames_per_patch: 2
+  num_chans: 11
+  resolution: 224
+  offset: 1
+  gap_frames: 8
+model:
+  dims:
+  - 16
+  - 32
+  - 64
+  - 128
+  - 128
+  num_res_blocks:
+  - 3
+  - 3
+  - 3
+  - 9
+  - 3
+  name: cnn
+  objective: jepa
+  use_channel_stem: true
+  use_temporal_mixer: false
+  predictor_scale_factor: 3
+  predictor_depth: 2
+ft:
+  num_epochs: 100
+  lr: 0.001
+  batch_size: 16
+  report_every: 100
+  save_every: 10
+  head_type: linear
+  embeddings_dir: ./embeddings/A124_no_temporal
+  task: regression
+  use_attentive_pooling: false
+  lr_scheduler: cosine
+  lr_scheduler_warmup_epochs: 2
+  min_lr: 0
+  weight_decay: 0.01
+  noise_std: 0.0
+  run_name: A124-no-temporal-linear-179750
+  distributed: false
+train:
+  run_name: eval-upgraded
+  num_epochs: 5
+  batch_size: 4
+  report_every: 100
+  save_every: 2
+  include_labels: false
+  sim_coeff: 2
+  std_coeff: 40
+  cov_coeff: 2
+  predict_n_steps: false
+  lr_scheduler: cosine
+  lr_scheduler_warmup_epochs: 2
+  min_lr: 1.0e-06
+  lr: 0.001
+  weight_decay: 0.05
+  noise_std: 1.0
+  distributed: false
+out_path: ./checkpoints/upgraded-linear-probe
+cache_path: ./dataset_cache
+dry_run: false
+seed: 42
+
+dataset:
+  name: active_matter
+  num_frames: 8
+  num_frames_per_patch: 2
+  num_chans: 11
+  resolution: 224
+  offset: 1
+  gap_frames: 8
+model:
+  dims:
+  - 16
+  - 32
+  - 64
+  - 128
+  - 128
+  num_res_blocks:
+  - 3
+  - 3
+  - 3
+  - 9
+  - 3
+  name: cnn
+  objective: jepa
+  use_channel_stem: true
+  use_temporal_mixer: false
+  predictor_scale_factor: 3
+  predictor_depth: 2
+ft:
+  num_epochs: 100
+  lr: 0.001
+  batch_size: 16
+  report_every: 100
+  save_every: 10
+  head_type: linear
+  embeddings_dir: ./embeddings/A124_no_temporal
+  task: regression
+  use_attentive_pooling: false
+  lr_scheduler: cosine
+  lr_scheduler_warmup_epochs: 2
+  min_lr: 0
+  weight_decay: 0.01
+  noise_std: 0.0
+  run_name: A124-no-temporal-linear-179750
+  distributed: false
+train:
+  run_name: eval-upgraded
+  num_epochs: 5
+  batch_size: 4
+  report_every: 100
+  save_every: 2
+  include_labels: false
+  sim_coeff: 2
+  std_coeff: 40
+  cov_coeff: 2
+  predict_n_steps: false
+  lr_scheduler: cosine
+  lr_scheduler_warmup_epochs: 2
+  min_lr: 1.0e-06
+  lr: 0.001
+  weight_decay: 0.05
+  noise_std: 1.0
+  distributed: false
+out_path: ./checkpoints/upgraded-linear-probe
+cache_path: ./dataset_cache
+dry_run: false
+seed: 42
+
+total number of block pairs in train dataset: 175
+populating rank from args: 0
+no embeddings found at embeddings/A124_no_temporal/active_matter-8frames-cnn-jepa-ablation-no-temporal_2026-04-29_18-52-48_ConvEncoder_49.pth_embeddings_train.h5, calculating
+total number of block pairs in train dataset: 175
+loading state dict from /scratch/nss9923/active-matter-representation/checkpoints/active_matter-8frames-cnn-jepa-ablation-no-temporal_2026-04-29_18-52-48/ConvEncoder_49.pth
+Initial memory usage: 815.1 MB
+num train embeddings: 160, size of each embedding: (128, 14, 14)
+saving val embeddings to embeddings/A124_no_temporal/active_matter-8frames-cnn-jepa-ablation-no-temporal_2026-04-29_18-52-48_ConvEncoder_49.pth_embeddings_val.h5
+total number of block pairs in train dataset: 175
+loading state dict from /scratch/nss9923/active-matter-representation/checkpoints/active_matter-8frames-cnn-jepa-ablation-no-temporal_2026-04-29_18-52-48/ConvEncoder_49.pth
+num val embeddings: 24, size of each embedding: (128, 14, 14)
+finished saving embeddings
+loading embeddings from embeddings/A124_no_temporal/active_matter-8frames-cnn-jepa-ablation-no-temporal_2026-04-29_18-52-48_ConvEncoder_49.pth_embeddings_train.h5
+using gradient accumulation with 16 steps
+using cosine scheduler with max_lr 0.001, min_lr 0, warmup_steps 0, total_updates 69
+starting to train w/ 11 batches per device
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.7092, -1.1628],
+        [ 0.0000,  1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092, -1.5504],
+        [ 1.4184,  1.1628],
+        [-1.4184, -1.1628],
+        [ 1.4184, -0.3876],
+        [ 1.4184,  1.5504],
+        [-0.7092, -0.3876],
+        [ 1.4184, -1.1628],
+        [-0.7092,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  0.0000],
+        [-1.4184, -0.3876],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -1.1628]])
+train batch 0 pred: tensor([[-0.1259,  0.0927],
+        [-0.1017,  0.0031],
+        [ 0.0120,  0.0559],
+        [ 0.1364,  0.2578],
+        [-0.0699,  0.1871]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -1.1628],
+        [ 0.0000,  1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092, -1.5504],
+        [ 1.4184,  1.1628]])
+batch 0 loss: 0.9666833877563477
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[-0.0003, -0.0427],
+        [-0.2011, -0.0938],
+        [-0.1624,  0.1138],
+        [ 0.1131, -0.0397],
+        [-0.0359, -0.0063]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 0 val loss: 0.9286222457885742
+train batch 0 pred: tensor([[-0.0098,  0.0469],
+        [-0.2479,  0.1165],
+        [ 0.0130,  0.0549],
+        [-0.0183,  0.0568],
+        [ 0.0201,  0.1592]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  1.5504],
+        [ 0.0000, -1.1628],
+        [ 0.0000,  0.0000],
+        [ 0.7092,  0.0000],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.9591593146324158
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.0270, -0.0691],
+        [-0.1924, -0.1075],
+        [-0.1352,  0.0838],
+        [ 0.1601, -0.0854],
+        [-0.0141, -0.0310]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 1 val loss: 0.9063706398010254
+train batch 0 pred: tensor([[-0.1326, -0.0049],
+        [ 0.0139,  0.0539],
+        [-0.0946,  0.0329],
+        [ 0.0193,  0.0275],
+        [ 0.0461,  0.1301]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.0000],
+        [ 0.0000,  0.0000],
+        [-0.7092, -1.5504],
+        [ 0.7092,  0.7752],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.7311834096908569
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.0565, -0.0956],
+        [-0.1839, -0.1217],
+        [-0.1067,  0.0536],
+        [ 0.2107, -0.1312],
+        [ 0.0088, -0.0559]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 2 val loss: 0.8856043815612793
+train batch 0 pred: tensor([[-0.0102,  0.0389],
+        [-0.0461,  0.0065],
+        [ 0.0829,  0.0583],
+        [-0.1033,  0.0126],
+        [-0.0403, -0.0205]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [ 0.7092,  1.1628],
+        [ 1.4184,  1.5504],
+        [-0.7092,  1.5504],
+        [ 0.0000,  1.5504]])
+batch 0 loss: 0.9803380966186523
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.0863, -0.1173],
+        [-0.1756, -0.1338],
+        [-0.0781,  0.0274],
+        [ 0.2620, -0.1693],
+        [ 0.0317, -0.0775]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 3 val loss: 0.8684651255607605
+train batch 0 pred: tensor([[ 0.0050, -0.0322],
+        [-0.1204,  0.0036],
+        [ 0.0658,  0.1004],
+        [-0.1299, -0.0384],
+        [ 0.0883,  0.0264]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [-0.7092, -1.1628],
+        [ 1.4184,  0.7752],
+        [-1.4184,  1.5504],
+        [ 1.4184, -0.3876]])
+batch 0 loss: 0.9771633744239807
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 1.1659e-01, -1.4045e-01],
+        [-1.6728e-01, -1.4660e-01],
+        [-4.8686e-02, -1.0602e-04],
+        [ 3.1408e-01, -2.0968e-01],
+        [ 5.5131e-02, -1.0022e-01]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 4 val loss: 0.8528071641921997
+train batch 0 pred: tensor([[-0.0144, -0.0165],
+        [-0.1247, -0.0181],
+        [-0.0760, -0.0416],
+        [-0.0691,  0.0191],
+        [ 0.0729,  0.0523]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000, -1.5504],
+        [-1.4184,  0.0000],
+        [-0.7092,  1.1628],
+        [-1.4184, -1.1628],
+        [ 1.4184,  1.1628]])
+batch 0 loss: 1.009444236755371
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.1459, -0.1577],
+        [-0.1599, -0.1582],
+        [-0.0205, -0.0223],
+        [ 0.3647, -0.2402],
+        [ 0.0774, -0.1187]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 5 val loss: 0.8415713310241699
+train batch 0 pred: tensor([[ 0.2521, -0.0141],
+        [ 0.1167, -0.0407],
+        [-0.0184, -0.0795],
+        [ 0.0708, -0.0485],
+        [ 0.1571, -0.0428]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.0000],
+        [ 0.7092,  1.5504],
+        [ 0.0000, -0.7752],
+        [ 0.7092, -0.3876],
+        [ 1.4184, -0.7752]])
+batch 0 loss: 0.7773593664169312
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.1747, -0.1752],
+        [-0.1530, -0.1689],
+        [ 0.0071, -0.0446],
+        [ 0.4145, -0.2711],
+        [ 0.0991, -0.1374]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 6 val loss: 0.8317363262176514
+train batch 0 pred: tensor([[ 0.0935, -0.0464],
+        [ 0.0804, -0.0159],
+        [ 0.0229, -0.0178],
+        [-0.0827, -0.0436],
+        [ 0.5459, -0.0904]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [ 0.7092,  0.3876],
+        [ 0.7092,  0.7752],
+        [-1.4184, -0.7752],
+        [-0.7092, -1.5504]])
+batch 0 loss: 0.8239145278930664
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.2029, -0.1926],
+        [-0.1464, -0.1799],
+        [ 0.0342, -0.0669],
+        [ 0.4637, -0.3019],
+        [ 0.1203, -0.1559]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 7 val loss: 0.8237520456314087
+train batch 0 pred: tensor([[ 0.0156,  0.0493],
+        [-0.0496, -0.0574],
+        [-0.0731, -0.0624],
+        [ 0.0790, -0.0439],
+        [-0.0620, -0.0270]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [ 0.7092, -1.1628],
+        [-1.4184,  0.7752],
+        [ 1.4184, -0.7752],
+        [-0.7092,  1.5504]])
+batch 0 loss: 0.9023564457893372
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.2295, -0.2040],
+        [-0.1410, -0.1884],
+        [ 0.0594, -0.0836],
+        [ 0.5103, -0.3227],
+        [ 0.1399, -0.1700]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 8 val loss: 0.8189229965209961
+train batch 0 pred: tensor([[ 0.0529, -0.0618],
+        [-0.0523, -0.0598],
+        [-0.0986, -0.0504],
+        [-0.0595, -0.0354],
+        [ 0.1211, -0.0711]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.5504],
+        [-0.7092,  1.1628],
+        [-1.4184, -0.7752],
+        [-0.7092, -1.5504],
+        [ 1.4184, -1.1628]])
+batch 0 loss: 1.0660942792892456
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.2553, -0.2120],
+        [-0.1360, -0.1957],
+        [ 0.0840, -0.0972],
+        [ 0.5555, -0.3378],
+        [ 0.1588, -0.1814]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 9 val loss: 0.8161835074424744
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.0000,  0.3876],
+        [-0.7092, -1.1628],
+        [-1.4184, -1.1628],
+        [-0.7092, -0.3876],
+        [ 0.0000,  0.3876],
+        [ 1.4184,  0.7752],
+        [ 0.7092, -0.7752],
+        [ 1.4184, -0.3876],
+        [-0.7092,  1.1628],
+        [-0.7092, -1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092,  0.7752],
+        [ 0.7092,  0.0000],
+        [ 0.0000,  1.1628],
+        [ 0.7092,  1.5504],
+        [-1.4184,  0.3876]])
+train batch 0 pred: tensor([[ 0.0767, -0.0931],
+        [ 0.1489, -0.2150],
+        [-0.0744, -0.0191],
+        [-0.0665, -0.0931],
+        [ 0.0474, -0.0292]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.3876],
+        [-0.7092, -1.1628],
+        [-1.4184, -1.1628],
+        [-0.7092, -0.3876],
+        [ 0.0000,  0.3876]])
+batch 0 loss: 0.6669481992721558
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.2801, -0.2168],
+        [-0.1316, -0.2014],
+        [ 0.1075, -0.1075],
+        [ 0.5991, -0.3470],
+        [ 0.1769, -0.1902]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 10 val loss: 0.8152555823326111
+train batch 0 pred: tensor([[ 0.1113, -0.0665],
+        [-0.1170, -0.0230],
+        [-0.0693, -0.0688],
+        [ 0.1702, -0.0591],
+        [-0.1633, -0.0387]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  1.1628],
+        [-1.4184,  0.0000],
+        [-0.7092,  1.1628],
+        [ 0.7092,  0.0000],
+        [-1.4184,  1.5504]])
+batch 0 loss: 1.0400288105010986
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.3040, -0.2191],
+        [-0.1277, -0.2053],
+        [ 0.1300, -0.1153],
+        [ 0.6411, -0.3525],
+        [ 0.1941, -0.1969]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 11 val loss: 0.8153997659683228
+train batch 0 pred: tensor([[ 0.2067, -0.0319],
+        [ 0.1453, -0.0447],
+        [-0.1791,  0.0166],
+        [ 0.0581, -0.0794],
+        [ 0.0044, -0.0671]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.7752],
+        [ 0.7092,  1.5504],
+        [-0.7092, -1.5504],
+        [ 0.0000, -1.1628],
+        [ 0.7092, -1.1628]])
+batch 0 loss: 0.6074957847595215
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.3266, -0.2205],
+        [-0.1244, -0.2095],
+        [ 0.1512, -0.1223],
+        [ 0.6811, -0.3567],
+        [ 0.2101, -0.2029]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 12 val loss: 0.8166316747665405
+train batch 0 pred: tensor([[ 0.0755, -0.0472],
+        [ 0.2748, -0.0427],
+        [-0.0476, -0.0479],
+        [ 0.2249, -0.0745],
+        [-0.0751, -0.0287]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.1628],
+        [ 1.4184,  1.5504],
+        [-0.7092, -0.3876],
+        [ 1.4184, -1.1628],
+        [-0.7092,  0.0000]])
+batch 0 loss: 0.8487861156463623
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.3478, -0.2211],
+        [-0.1220, -0.2132],
+        [ 0.1709, -0.1284],
+        [ 0.7191, -0.3591],
+        [ 0.2248, -0.2083]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 13 val loss: 0.8187084197998047
+train batch 0 pred: tensor([[ 0.2287, -0.0666],
+        [-0.1332, -0.0699],
+        [ 0.2479, -0.0714],
+        [ 0.2102, -0.0236],
+        [ 0.2452, -0.0717]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.0000],
+        [-1.4184, -0.3876],
+        [ 1.4184, -1.1628],
+        [ 0.7092, -1.1628],
+        [ 1.4184,  1.1628]])
+batch 0 loss: 0.7881848216056824
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.3681, -0.2209],
+        [-0.1199, -0.2161],
+        [ 0.1896, -0.1337],
+        [ 0.7553, -0.3604],
+        [ 0.2388, -0.2128]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 14 val loss: 0.8212441205978394
+train batch 0 pred: tensor([[ 0.2394, -0.0805],
+        [ 0.0857, -0.0502],
+        [ 0.6146, -0.0310],
+        [ 0.1459, -0.0350],
+        [-0.0828, -0.0054]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.0000],
+        [ 0.0000,  0.3876],
+        [ 1.4184, -1.1628],
+        [ 0.7092,  1.1628],
+        [-1.4184,  1.1628]])
+batch 0 loss: 0.7363981008529663
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.3868, -0.2180],
+        [-0.1186, -0.2177],
+        [ 0.2068, -0.1361],
+        [ 0.7890, -0.3572],
+        [ 0.2513, -0.2151]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 15 val loss: 0.8245882391929626
+train batch 0 pred: tensor([[ 0.3906, -0.1010],
+        [ 0.2582, -0.0577],
+        [ 0.5362, -0.0476],
+        [-0.1128, -0.0542],
+        [-0.1019, -0.0576]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.3876],
+        [ 1.4184,  0.7752],
+        [ 1.4184,  0.0000],
+        [-0.7092, -1.1628],
+        [-0.7092, -0.7752]])
+batch 0 loss: 0.8811822533607483
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4043, -0.2148],
+        [-0.1180, -0.2193],
+        [ 0.2226, -0.1381],
+        [ 0.8206, -0.3533],
+        [ 0.2628, -0.2169]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 16 val loss: 0.8282663822174072
+train batch 0 pred: tensor([[ 0.4156, -0.0765],
+        [-0.1367, -0.0192],
+        [-0.2630, -0.0271],
+        [ 0.4563, -0.0822],
+        [-0.1350, -0.1136]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.3876],
+        [-1.4184,  0.0000],
+        [-1.4184, -1.5504],
+        [ 1.4184,  1.1628],
+        [-1.4184,  0.3876]])
+batch 0 loss: 0.8019231557846069
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4206, -0.2110],
+        [-0.1179, -0.2207],
+        [ 0.2372, -0.1395],
+        [ 0.8504, -0.3486],
+        [ 0.2732, -0.2183]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 17 val loss: 0.8323063850402832
+train batch 0 pred: tensor([[-0.0847, -0.0458],
+        [-0.3437, -0.1038],
+        [-0.0347, -0.0280],
+        [ 0.0080,  0.0501],
+        [-0.2303, -0.0839]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.0000],
+        [-1.4184,  0.3876],
+        [-0.7092, -0.3876],
+        [ 0.0000,  0.0000],
+        [-1.4184, -1.1628]])
+batch 0 loss: 0.649406909942627
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4345, -0.2082],
+        [-0.1190, -0.2222],
+        [ 0.2494, -0.1417],
+        [ 0.8764, -0.3451],
+        [ 0.2816, -0.2205]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 18 val loss: 0.8359172940254211
+train batch 0 pred: tensor([[-0.0998, -0.0348],
+        [ 0.2862, -0.0485],
+        [ 0.2705, -0.2087],
+        [-0.0192, -0.0691],
+        [-0.1443, -0.0303]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  1.1628],
+        [ 0.7092,  0.0000],
+        [-0.7092, -1.1628],
+        [-0.7092,  0.0000],
+        [-0.7092, -1.1628]])
+batch 0 loss: 0.8319756984710693
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4478, -0.2048],
+        [-0.1204, -0.2233],
+        [ 0.2609, -0.1434],
+        [ 0.9012, -0.3408],
+        [ 0.2894, -0.2221]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 19 val loss: 0.8396964073181152
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.0000,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.5504],
+        [-1.4184,  1.1628],
+        [ 0.7092,  1.5504],
+        [-0.7092,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 0.0000, -1.5504],
+        [ 0.0000,  0.0000],
+        [-0.7092, -0.7752],
+        [ 1.4184, -1.5504],
+        [ 1.4184,  1.1628],
+        [-1.4184,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.1628]])
+train batch 0 pred: tensor([[ 0.1648, -0.0125],
+        [ 0.0062,  0.0509],
+        [-0.0260, -0.0508],
+        [-0.0902,  0.0060],
+        [ 0.2386, -0.0243]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.5504],
+        [-1.4184,  1.1628],
+        [ 0.7092,  1.5504]])
+batch 0 loss: 0.7987140417098999
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4600, -0.2004],
+        [-0.1221, -0.2237],
+        [ 0.2715, -0.1437],
+        [ 0.9243, -0.3348],
+        [ 0.2964, -0.2226]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 20 val loss: 0.8435482382774353
+train batch 0 pred: tensor([[-0.1235,  0.0142],
+        [ 0.1385, -0.0044],
+        [-0.1412, -0.0612],
+        [-0.0686,  0.0048],
+        [ 0.0053,  0.0513]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.3876],
+        [ 0.0000,  1.1628],
+        [-1.4184,  1.5504],
+        [-0.7092,  0.0000],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.7787127494812012
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4708, -0.1960],
+        [-0.1245, -0.2242],
+        [ 0.2805, -0.1441],
+        [ 0.9451, -0.3291],
+        [ 0.3022, -0.2231]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 21 val loss: 0.8471872806549072
+train batch 0 pred: tensor([[ 0.3399, -0.0269],
+        [-0.1342, -0.0818],
+        [ 0.0044,  0.0517],
+        [ 0.1096, -0.0161],
+        [-0.1459, -0.0591]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.7752],
+        [-1.4184, -0.7752],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  0.3876],
+        [-1.4184,  1.5504]])
+batch 0 loss: 0.8497627973556519
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4810, -0.1904],
+        [-0.1269, -0.2239],
+        [ 0.2892, -0.1430],
+        [ 0.9649, -0.3210],
+        [ 0.3076, -0.2224]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 22 val loss: 0.8511423468589783
+train batch 0 pred: tensor([[ 0.3962, -0.0075],
+        [ 0.4114, -0.0139],
+        [-0.1179, -0.0409],
+        [ 0.4903, -0.0840],
+        [ 0.1327, -0.0176]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -1.1628],
+        [ 0.7092,  1.5504],
+        [-0.7092, -0.7752],
+        [ 1.4184, -0.3876],
+        [-0.7092,  0.3876]])
+batch 0 loss: 0.8230767846107483
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4904, -0.1882],
+        [-0.1296, -0.2252],
+        [ 0.2969, -0.1453],
+        [ 0.9834, -0.3188],
+        [ 0.3123, -0.2245]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 23 val loss: 0.854335606098175
+train batch 0 pred: tensor([[ 0.2645, -0.0065],
+        [-0.0477, -0.0028],
+        [ 0.2035, -0.0091],
+        [ 0.3188, -0.0554],
+        [-0.2506, -0.0422]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  1.5504],
+        [-0.7092, -0.3876],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  1.1628],
+        [-1.4184, -1.5504]])
+batch 0 loss: 1.0023410320281982
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.4981, -0.1865],
+        [-0.1330, -0.2265],
+        [ 0.3031, -0.1477],
+        [ 0.9993, -0.3173],
+        [ 0.3157, -0.2268]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 24 val loss: 0.8568431735038757
+train batch 0 pred: tensor([[ 0.3839, -0.0105],
+        [ 0.0585, -0.1131],
+        [ 0.1517,  0.0185],
+        [ 0.4274, -0.0049],
+        [ 0.3770,  0.0061]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  1.1628],
+        [ 0.7092,  1.5504],
+        [ 1.4184, -0.7752]])
+batch 0 loss: 0.7231593728065491
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5056, -0.1827],
+        [-0.1363, -0.2268],
+        [ 0.3090, -0.1480],
+        [ 1.0145, -0.3124],
+        [ 0.3188, -0.2272]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 25 val loss: 0.8598371148109436
+train batch 0 pred: tensor([[ 1.0010e-03,  5.3268e-02],
+        [ 1.2959e+00, -1.9672e-01],
+        [ 1.6087e-01, -6.0002e-02],
+        [-8.0661e-02, -5.1842e-02],
+        [-1.2964e-01, -3.5152e-02]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [ 0.7092, -1.5504],
+        [ 0.0000,  0.0000],
+        [-0.7092, -1.5504],
+        [-0.7092, -0.7752]])
+batch 0 loss: 0.789649248123169
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5116, -0.1818],
+        [-0.1402, -0.2283],
+        [ 0.3135, -0.1510],
+        [ 1.0274, -0.3120],
+        [ 0.3208, -0.2300]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 26 val loss: 0.8618329763412476
+train batch 0 pred: tensor([[-0.1354, -0.0501],
+        [ 0.2309,  0.0248],
+        [ 0.4231, -0.0259],
+        [ 0.3487,  0.0287],
+        [-0.1659, -0.0591]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  1.5504],
+        [ 0.7092,  1.1628],
+        [ 1.4184,  1.5504],
+        [ 0.7092,  0.0000],
+        [-1.4184,  1.5504]])
+batch 0 loss: 0.9092276692390442
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5170, -0.1791],
+        [-0.1442, -0.2286],
+        [ 0.3174, -0.1522],
+        [ 1.0393, -0.3089],
+        [ 0.3224, -0.2310]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 27 val loss: 0.8639349341392517
+train batch 0 pred: tensor([[ 0.4131,  0.0280],
+        [-0.2751, -0.1704],
+        [-0.0006,  0.0539],
+        [-0.0295, -0.1022],
+        [-0.1388, -0.0316]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.3876],
+        [-1.4184, -0.3876],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.5504],
+        [-0.7092, -0.7752]])
+batch 0 loss: 0.807360827922821
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5217, -0.1786],
+        [-0.1483, -0.2301],
+        [ 0.3208, -0.1552],
+        [ 1.0501, -0.3094],
+        [ 0.3235, -0.2337]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 28 val loss: 0.8654745817184448
+train batch 0 pred: tensor([[-0.0014,  0.0542],
+        [ 0.0496, -0.1094],
+        [-0.1218, -0.0171],
+        [ 0.3163, -0.1812],
+        [ 0.1205,  0.0172]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [ 0.0000,  0.0000],
+        [-0.7092,  0.0000],
+        [-0.7092, -1.1628],
+        [ 0.0000, -1.5504]])
+batch 0 loss: 0.6460009217262268
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5260, -0.1775],
+        [-0.1524, -0.2314],
+        [ 0.3237, -0.1577],
+        [ 1.0601, -0.3087],
+        [ 0.3243, -0.2359]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 29 val loss: 0.8670860528945923
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.7092, -0.3876],
+        [-1.4184,  1.1628],
+        [ 0.7092,  0.7752],
+        [ 0.0000,  1.1628],
+        [-1.4184, -0.7752],
+        [-1.4184, -1.5504],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -1.1628],
+        [-0.7092,  0.0000],
+        [ 0.7092, -1.5504],
+        [-1.4184,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  0.7752],
+        [ 0.7092,  1.1628],
+        [ 0.7092, -1.1628],
+        [ 1.4184, -1.1628]])
+train batch 0 pred: tensor([[ 0.3804, -0.0137],
+        [-0.1437, -0.0077],
+        [ 0.3053, -0.0572],
+        [ 0.1847,  0.0526],
+        [-0.1737, -0.0895]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.3876],
+        [-1.4184,  1.1628],
+        [ 0.7092,  0.7752],
+        [ 0.0000,  1.1628],
+        [-1.4184, -0.7752]])
+batch 0 loss: 0.7355736494064331
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5297, -0.1774],
+        [-0.1566, -0.2330],
+        [ 0.3261, -0.1610],
+        [ 1.0690, -0.3095],
+        [ 0.3247, -0.2388]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 30 val loss: 0.8682918548583984
+train batch 0 pred: tensor([[ 0.1845,  0.0569],
+        [ 0.1590, -0.0152],
+        [-0.4083, -0.0914],
+        [ 0.1584,  0.0044],
+        [-0.1917, -0.0472]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.1628],
+        [ 0.0000,  0.3876],
+        [-1.4184,  0.7752],
+        [ 0.0000,  1.5504],
+        [-1.4184,  1.5504]])
+batch 0 loss: 0.9917734265327454
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5325, -0.1768],
+        [-0.1612, -0.2343],
+        [ 0.3276, -0.1636],
+        [ 1.0764, -0.3095],
+        [ 0.3244, -0.2412]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 31 val loss: 0.8692440390586853
+train batch 0 pred: tensor([[-0.4171, -0.0916],
+        [ 0.2799, -0.0849],
+        [-0.1350, -0.0127],
+        [ 0.0170, -0.0517],
+        [-0.0500, -0.0434]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.7752],
+        [ 0.0000, -1.1628],
+        [-0.7092,  0.0000],
+        [ 0.7092, -1.5504],
+        [-0.7092,  0.0000]])
+batch 0 loss: 0.7108166217803955
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5349, -0.1781],
+        [-0.1656, -0.2365],
+        [ 0.3287, -0.1681],
+        [ 1.0830, -0.3125],
+        [ 0.3238, -0.2452]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 32 val loss: 0.8697916269302368
+train batch 0 pred: tensor([[-0.2122, -0.0224],
+        [-0.0043,  0.0550],
+        [ 0.3511,  0.0461],
+        [ 0.3874, -0.0110],
+        [ 0.9896, -0.2636]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -0.7752],
+        [ 0.0000,  0.0000],
+        [ 0.7092,  1.1628],
+        [ 0.7092, -0.3876],
+        [ 0.0000, -1.1628]])
+batch 0 loss: 0.4915732741355896
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5371, -0.1782],
+        [-0.1698, -0.2378],
+        [ 0.3298, -0.1711],
+        [ 1.0892, -0.3135],
+        [ 0.3232, -0.2479]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 33 val loss: 0.8704048991203308
+train batch 0 pred: tensor([[ 0.0686,  0.0522],
+        [-0.0049,  0.0552],
+        [-0.0583, -0.0095],
+        [ 0.3675,  0.0589],
+        [ 0.1417,  0.0179]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092, -0.3876],
+        [ 0.7092, -1.1628],
+        [ 0.0000,  0.7752]])
+batch 0 loss: 0.6716857552528381
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5390, -0.1788],
+        [-0.1740, -0.2394],
+        [ 0.3306, -0.1745],
+        [ 1.0949, -0.3152],
+        [ 0.3225, -0.2509]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 34 val loss: 0.8709425926208496
+train batch 0 pred: tensor([[-0.3464, -0.1322],
+        [ 0.0444, -0.0276],
+        [-0.0609, -0.0096],
+        [ 0.4726,  0.0340],
+        [-0.0057,  0.0152]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  1.5504],
+        [-0.7092,  0.0000],
+        [-0.7092, -0.3876],
+        [ 1.4184, -1.1628],
+        [-0.7092,  1.1628]])
+batch 0 loss: 0.7812268733978271
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5407, -0.1796],
+        [-0.1781, -0.2408],
+        [ 0.3312, -0.1779],
+        [ 1.1001, -0.3175],
+        [ 0.3216, -0.2538]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 35 val loss: 0.8711445331573486
+train batch 0 pred: tensor([[ 0.3487,  0.0441],
+        [ 0.1146,  0.0295],
+        [-0.2665, -0.1295],
+        [ 0.3562,  0.0491],
+        [-0.1095,  0.0522]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.3876],
+        [ 0.0000, -1.5504],
+        [-1.4184,  0.3876],
+        [ 0.7092,  1.1628],
+        [-0.7092,  0.0000]])
+batch 0 loss: 0.7351874113082886
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5421, -0.1799],
+        [-0.1820, -0.2422],
+        [ 0.3316, -0.1807],
+        [ 1.1048, -0.3187],
+        [ 0.3207, -0.2564]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 36 val loss: 0.8715525269508362
+train batch 0 pred: tensor([[-0.1263, -0.0139],
+        [-0.2058, -0.0973],
+        [-0.3630, -0.1963],
+        [ 0.3620, -0.0605],
+        [ 0.0100, -0.0627]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -0.3876],
+        [-1.4184, -0.7752],
+        [-1.4184, -1.5504],
+        [ 0.7092, -0.7752],
+        [ 0.7092, -1.5504]])
+batch 0 loss: 0.6542402505874634
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5432, -0.1812],
+        [-0.1859, -0.2441],
+        [ 0.3318, -0.1844],
+        [ 1.1088, -0.3215],
+        [ 0.3196, -0.2597]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 37 val loss: 0.8716732263565063
+train batch 0 pred: tensor([[-0.1898,  0.0534],
+        [ 0.0243, -0.1107],
+        [ 0.0818,  0.0059],
+        [ 0.2094, -0.3345],
+        [ 0.4804,  0.0365]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.3876],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.1628],
+        [ 0.7092, -1.5504],
+        [ 1.4184, -1.1628]])
+batch 0 loss: 0.9761606454849243
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5436, -0.1833],
+        [-0.1898, -0.2458],
+        [ 0.3314, -0.1887],
+        [ 1.1118, -0.3256],
+        [ 0.3180, -0.2635]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 38 val loss: 0.8712409734725952
+train batch 0 pred: tensor([[ 0.5708, -0.0932],
+        [ 0.2320,  0.0776],
+        [ 0.0070, -0.0676],
+        [-0.1232, -0.0661],
+        [-0.4687, -0.0934]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.3876],
+        [ 0.0000,  1.5504],
+        [ 0.7092, -1.5504],
+        [-0.7092, -1.1628],
+        [-1.4184,  0.7752]])
+batch 0 loss: 0.6340970993041992
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5444, -0.1843],
+        [-0.1933, -0.2471],
+        [ 0.3314, -0.1917],
+        [ 1.1152, -0.3278],
+        [ 0.3168, -0.2661]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 39 val loss: 0.8712441921234131
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.7092, -1.1628],
+        [-1.4184, -0.7752],
+        [ 1.4184,  0.0000],
+        [-1.4184, -0.3876],
+        [ 1.4184,  0.3876],
+        [-0.7092, -1.1628],
+        [ 0.7092, -0.3876],
+        [-0.7092, -0.7752],
+        [ 0.0000, -1.1628],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -0.7752],
+        [ 0.7092,  0.0000],
+        [-0.7092, -0.3876],
+        [ 0.7092,  1.1628],
+        [ 0.0000,  1.1628],
+        [ 0.7092, -0.3876]])
+train batch 0 pred: tensor([[ 0.0788,  0.0061],
+        [-0.2321, -0.0768],
+        [ 0.7804,  0.0419],
+        [-0.3020, -0.1170],
+        [ 0.3915,  0.0317]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -1.1628],
+        [-1.4184, -0.7752],
+        [ 1.4184,  0.0000],
+        [-1.4184, -0.3876],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.45564085245132446
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5450, -0.1853],
+        [-0.1967, -0.2484],
+        [ 0.3312, -0.1946],
+        [ 1.1181, -0.3300],
+        [ 0.3156, -0.2688]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 40 val loss: 0.8712007999420166
+train batch 0 pred: tensor([[ 0.4202,  0.0039],
+        [ 0.6051,  0.0452],
+        [ 0.3814, -0.0175],
+        [-0.1040, -0.0068],
+        [ 0.1165,  0.0652]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.7752],
+        [ 1.4184, -1.1628],
+        [ 0.7092,  1.5504],
+        [-0.7092,  0.7752],
+        [ 0.0000, -0.7752]])
+batch 0 loss: 0.7585357427597046
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5455, -0.1862],
+        [-0.2000, -0.2495],
+        [ 0.3310, -0.1975],
+        [ 1.1208, -0.3321],
+        [ 0.3143, -0.2712]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 41 val loss: 0.8710697889328003
+train batch 0 pred: tensor([[ 0.5933, -0.0345],
+        [-0.4857, -0.0935],
+        [ 0.3521,  0.0491],
+        [ 0.4234,  0.0332],
+        [ 0.5634, -0.0044]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  1.5504],
+        [-1.4184,  0.7752],
+        [ 0.7092, -0.3876],
+        [ 0.7092,  0.3876],
+        [ 1.4184, -0.3876]])
+batch 0 loss: 0.7619362473487854
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5459, -0.1868],
+        [-0.2030, -0.2505],
+        [ 0.3307, -0.1998],
+        [ 1.1232, -0.3336],
+        [ 0.3132, -0.2733]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 42 val loss: 0.8710147142410278
+train batch 0 pred: tensor([[ 0.4278,  0.0206],
+        [ 0.3785,  0.0648],
+        [-0.0094,  0.0563],
+        [-0.0791, -0.0112],
+        [-0.2800, -0.0197]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092, -0.3876],
+        [-0.7092, -1.1628]])
+batch 0 loss: 0.571642279624939
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5462, -0.1875],
+        [-0.2059, -0.2515],
+        [ 0.3304, -0.2020],
+        [ 1.1253, -0.3351],
+        [ 0.3120, -0.2754]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 43 val loss: 0.8709270358085632
+train batch 0 pred: tensor([[ 0.3906,  0.0412],
+        [ 0.0031,  0.0318],
+        [-0.0841, -0.0391],
+        [ 0.3791,  0.0653],
+        [ 0.5864, -0.1099]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.0000],
+        [-0.7092,  0.7752],
+        [-0.7092,  0.0000],
+        [ 0.7092, -1.1628],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.5510008335113525
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5463, -0.1888],
+        [-0.2087, -0.2526],
+        [ 0.3300, -0.2048],
+        [ 1.1271, -0.3376],
+        [ 0.3107, -0.2778]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 44 val loss: 0.8706326484680176
+train batch 0 pred: tensor([[-0.3448,  0.0090],
+        [-0.1815, -0.0048],
+        [ 0.1447,  0.0122],
+        [ 0.5974, -0.0364],
+        [-0.0826, -0.0116]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  1.5504],
+        [-0.7092,  0.0000],
+        [ 0.0000,  1.5504],
+        [ 1.4184,  1.5504],
+        [-0.7092, -0.3876]])
+batch 0 loss: 0.7912124991416931
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1887],
+        [-0.2113, -0.2531],
+        [ 0.3295, -0.2062],
+        [ 1.1287, -0.3379],
+        [ 0.3096, -0.2791]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 45 val loss: 0.8705681562423706
+train batch 0 pred: tensor([[-0.3559, -0.0181],
+        [-0.1367,  0.0473],
+        [-0.0104,  0.0565],
+        [-0.2103, -0.2225],
+        [-0.2347, -0.1045]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.3876],
+        [-0.7092,  1.1628],
+        [ 0.0000,  0.0000],
+        [ 0.0000, -1.5504],
+        [-1.4184, -0.7752]])
+batch 0 loss: 0.6456505656242371
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1891],
+        [-0.2137, -0.2539],
+        [ 0.3290, -0.2079],
+        [ 1.1301, -0.3390],
+        [ 0.3084, -0.2806]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 46 val loss: 0.8704426884651184
+train batch 0 pred: tensor([[ 0.1421,  0.0645],
+        [ 0.6132,  0.0493],
+        [ 0.7195, -0.0659],
+        [-0.2157,  0.0611],
+        [ 0.5891, -0.1140]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.1628],
+        [ 1.4184, -1.1628],
+        [ 1.4184,  0.3876],
+        [-1.4184,  0.3876],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.6138814091682434
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1898],
+        [-0.2159, -0.2547],
+        [ 0.3286, -0.2097],
+        [ 1.1315, -0.3404],
+        [ 0.3074, -0.2822]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 47 val loss: 0.8702828884124756
+train batch 0 pred: tensor([[ 0.3627, -0.0699],
+        [ 0.0813,  0.0371],
+        [ 0.5052, -0.2961],
+        [ 0.1096,  0.0742],
+        [-0.1386,  0.0655]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.7752],
+        [ 0.0000,  0.3876],
+        [ 1.4184, -0.3876],
+        [ 0.0000, -0.7752],
+        [-0.7092,  0.0000]])
+batch 0 loss: 0.3864442706108093
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5465, -0.1904],
+        [-0.2179, -0.2554],
+        [ 0.3283, -0.2114],
+        [ 1.1327, -0.3417],
+        [ 0.3064, -0.2837]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 48 val loss: 0.8701654672622681
+train batch 0 pred: tensor([[ 0.4911, -0.0869],
+        [ 0.5701, -0.0228],
+        [ 0.7557,  0.0404],
+        [ 0.1898, -0.2087],
+        [-0.1196,  0.0378]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.7752],
+        [ 1.4184, -1.1628],
+        [ 1.4184, -0.3876],
+        [-1.4184, -1.5504],
+        [-0.7092, -0.3876]])
+batch 0 loss: 0.764900267124176
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1912],
+        [-0.2198, -0.2562],
+        [ 0.3279, -0.2132],
+        [ 1.1338, -0.3433],
+        [ 0.3055, -0.2853]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 49 val loss: 0.8700017929077148
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.7092,  0.3876],
+        [ 0.7092,  0.7752],
+        [ 1.4184,  1.1628],
+        [ 0.0000,  0.0000],
+        [-1.4184, -0.7752],
+        [-1.4184,  0.0000],
+        [-1.4184, -0.7752],
+        [ 0.0000,  1.1628],
+        [ 1.4184, -0.3876],
+        [-0.7092, -1.5504],
+        [ 1.4184,  0.3876],
+        [-0.7092,  0.0000],
+        [-0.7092,  0.3876],
+        [ 0.7092,  1.1628],
+        [ 0.7092,  0.0000],
+        [ 1.4184, -0.7752]])
+train batch 0 pred: tensor([[ 0.3377,  0.0035],
+        [ 0.2401, -0.0249],
+        [ 0.3711, -0.1418],
+        [-0.0115,  0.0568],
+        [-0.2622, -0.0795]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [ 0.7092,  0.7752],
+        [ 1.4184,  1.1628],
+        [ 0.0000,  0.0000],
+        [-1.4184, -0.7752]])
+batch 0 loss: 0.5412214994430542
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1913],
+        [-0.2214, -0.2566],
+        [ 0.3276, -0.2142],
+        [ 1.1348, -0.3438],
+        [ 0.3047, -0.2863]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 50 val loss: 0.8699136972427368
+train batch 0 pred: tensor([[-0.2335, -0.0735],
+        [-0.1536, -0.0618],
+        [ 0.3376,  0.0039],
+        [-0.0117,  0.0568],
+        [-0.5984, -0.1612]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -0.7752],
+        [ 0.0000,  1.1628],
+        [ 0.7092,  0.3876],
+        [ 0.0000,  0.0000],
+        [-1.4184,  0.3876]])
+batch 0 loss: 0.5969060063362122
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1913],
+        [-0.2230, -0.2568],
+        [ 0.3273, -0.2150],
+        [ 1.1356, -0.3440],
+        [ 0.3040, -0.2870]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 51 val loss: 0.8698241114616394
+train batch 0 pred: tensor([[-0.1014, -0.1348],
+        [ 0.0993,  0.0403],
+        [ 0.4710, -0.0086],
+        [-0.0078,  0.0365],
+        [ 0.9469, -0.0170]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000, -0.7752],
+        [ 0.0000, -1.5504],
+        [ 1.4184, -0.3876],
+        [-0.7092,  0.7752],
+        [ 1.4184, -1.5504]])
+batch 0 loss: 0.774745523929596
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5464, -0.1917],
+        [-0.2243, -0.2573],
+        [ 0.3270, -0.2161],
+        [ 1.1364, -0.3448],
+        [ 0.3033, -0.2879]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 52 val loss: 0.8697160482406616
+train batch 0 pred: tensor([[ 0.2245,  0.0939],
+        [-0.1911,  0.0404],
+        [ 0.5720, -0.0233],
+        [-0.1401,  0.0235],
+        [ 0.6175,  0.0516]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  1.5504],
+        [-1.4184,  1.1628],
+        [ 1.4184, -1.1628],
+        [-0.7092,  1.1628],
+        [ 1.4184, -1.1628]])
+batch 0 loss: 0.7750728130340576
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5463, -0.1920],
+        [-0.2255, -0.2576],
+        [ 0.3267, -0.2170],
+        [ 1.1371, -0.3455],
+        [ 0.3027, -0.2888]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 53 val loss: 0.8696036338806152
+train batch 0 pred: tensor([[ 0.3999, -0.0076],
+        [ 0.3657,  0.0630],
+        [-0.2318, -0.2148],
+        [ 0.8887, -0.0734],
+        [ 0.5840, -0.1072]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.3876],
+        [ 0.7092,  0.3876],
+        [-1.4184,  0.0000],
+        [ 1.4184, -1.1628],
+        [ 1.4184, -0.3876]])
+batch 0 loss: 0.6057840585708618
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5463, -0.1921],
+        [-0.2266, -0.2578],
+        [ 0.3265, -0.2177],
+        [ 1.1376, -0.3459],
+        [ 0.3021, -0.2894]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 54 val loss: 0.8695181608200073
+train batch 0 pred: tensor([[-0.1468,  0.0694],
+        [-0.2106, -0.1448],
+        [-0.4471, -0.1538],
+        [ 0.2376, -0.1622],
+        [-0.3922, -0.2347]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.0000],
+        [ 0.0000, -0.7752],
+        [-1.4184, -1.1628],
+        [-1.4184, -1.5504],
+        [-0.7092, -1.5504]])
+batch 0 loss: 0.7086950540542603
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5462, -0.1925],
+        [-0.2276, -0.2582],
+        [ 0.3262, -0.2186],
+        [ 1.1380, -0.3467],
+        [ 0.3016, -0.2902]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 55 val loss: 0.8693934679031372
+train batch 0 pred: tensor([[-0.0124,  0.0570],
+        [ 0.3157, -0.0667],
+        [ 0.0754,  0.0407],
+        [-0.0108,  0.0378],
+        [-0.1588, -0.0620]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [ 0.7092,  1.5504],
+        [ 0.0000,  0.3876],
+        [-0.7092,  0.7752],
+        [ 0.0000,  1.1628]])
+batch 0 loss: 0.5120332837104797
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5462, -0.1925],
+        [-0.2284, -0.2584],
+        [ 0.3260, -0.2191],
+        [ 1.1385, -0.3469],
+        [ 0.3012, -0.2906]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 56 val loss: 0.8693430423736572
+train batch 0 pred: tensor([[-0.1608,  0.0559],
+        [-0.3753, -0.1277],
+        [-0.0125,  0.0571],
+        [ 0.6945, -0.1577],
+        [-0.3794, -0.1753]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.7752],
+        [-1.4184,  0.7752],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -0.7752],
+        [-1.4184, -1.5504]])
+batch 0 loss: 0.7303180694580078
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1926],
+        [-0.2291, -0.2585],
+        [ 0.3259, -0.2195],
+        [ 1.1388, -0.3471],
+        [ 0.3008, -0.2910]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 57 val loss: 0.8693100810050964
+train batch 0 pred: tensor([[ 0.5074, -0.3119],
+        [ 0.4001, -0.0073],
+        [-0.3800, -0.0164],
+        [ 0.4401,  0.0418],
+        [-0.0126,  0.0571]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.3876],
+        [ 0.7092, -0.3876],
+        [-1.4184,  0.3876],
+        [ 1.4184, -0.7752],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.5642892718315125
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1928],
+        [-0.2297, -0.2588],
+        [ 0.3257, -0.2200],
+        [ 1.1392, -0.3476],
+        [ 0.3005, -0.2915]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 58 val loss: 0.8692492246627808
+train batch 0 pred: tensor([[ 0.3658,  0.0640],
+        [-0.1491,  0.0705],
+        [ 0.2153,  0.0293],
+        [-0.4283, -0.2002],
+        [-0.0126,  0.0571]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [-0.7092,  0.0000],
+        [ 0.0000,  0.0000],
+        [-1.4184, -0.3876],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.6887833476066589
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1929],
+        [-0.2302, -0.2589],
+        [ 0.3256, -0.2203],
+        [ 1.1395, -0.3477],
+        [ 0.3003, -0.2917]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 59 val loss: 0.869225263595581
+pred shape: torch.Size([16, 2])
+label: tensor([[-1.4184, -0.3876],
+        [-1.4184, -1.1628],
+        [ 0.0000, -1.1628],
+        [ 0.7092,  1.5504],
+        [ 0.0000, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -1.5504],
+        [-0.7092, -0.3876],
+        [ 1.4184,  0.3876],
+        [ 0.7092, -1.1628],
+        [ 1.4184,  1.1628],
+        [ 0.7092, -0.7752],
+        [-0.7092,  0.3876],
+        [-0.7092, -0.3876],
+        [ 0.0000,  1.1628]])
+train batch 0 pred: tensor([[-3.4156e-01,  8.7611e-05],
+        [-7.0068e-01, -1.4706e-01],
+        [ 3.0472e-02, -1.1950e-01],
+        [ 3.1541e-01, -6.6765e-02],
+        [-2.1379e-01, -1.4645e-01]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -0.3876],
+        [-1.4184, -1.1628],
+        [ 0.0000, -1.1628],
+        [ 0.7092,  1.5504],
+        [ 0.0000, -0.7752]])
+batch 0 loss: 0.6282451152801514
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1930],
+        [-0.2306, -0.2590],
+        [ 0.3256, -0.2206],
+        [ 1.1397, -0.3479],
+        [ 0.3001, -0.2920]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 60 val loss: 0.8691935539245605
+train batch 0 pred: tensor([[-0.3180, -0.1379],
+        [-0.4505, -0.3012],
+        [ 0.5236, -0.0333],
+        [ 0.5019, -0.0526],
+        [-0.6133, -0.1634]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -1.1628],
+        [-0.7092, -1.5504],
+        [ 1.4184,  1.1628],
+        [ 0.7092, -0.7752],
+        [-1.4184,  0.3876]])
+batch 0 loss: 0.6432681679725647
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1930],
+        [-0.2309, -0.2591],
+        [ 0.3255, -0.2208],
+        [ 1.1399, -0.3480],
+        [ 0.3000, -0.2922]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 61 val loss: 0.8691837787628174
+train batch 0 pred: tensor([[ 0.5245,  0.0223],
+        [-0.2384, -0.0205],
+        [ 0.3659,  0.0644],
+        [ 0.2884,  0.0183],
+        [-0.1463,  0.0256]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  1.5504],
+        [-1.4184,  1.5504],
+        [ 0.7092,  0.3876],
+        [ 0.7092,  1.5504],
+        [-0.7092,  1.1628]])
+batch 0 loss: 0.7772829532623291
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2311, -0.2591],
+        [ 0.3255, -0.2210],
+        [ 1.1400, -0.3481],
+        [ 0.2998, -0.2924]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 62 val loss: 0.8691580295562744
+train batch 0 pred: tensor([[-0.2086,  0.0225],
+        [-0.2434, -0.0739],
+        [-0.0128,  0.0572],
+        [ 0.7653,  0.0402],
+        [-0.0128,  0.0572]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.7752],
+        [-0.7092, -0.7752],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -0.3876],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.7325911521911621
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2313, -0.2592],
+        [ 0.3254, -0.2211],
+        [ 1.1401, -0.3482],
+        [ 0.2997, -0.2925]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 63 val loss: 0.8691434264183044
+train batch 0 pred: tensor([[-0.7027, -0.1473],
+        [ 0.4941, -0.0925],
+        [-0.0128,  0.0572],
+        [ 0.3745,  0.0031],
+        [-0.2436, -0.0739]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -1.1628],
+        [ 1.4184,  0.7752],
+        [ 0.0000,  0.0000],
+        [ 0.7092,  0.0000],
+        [-0.7092, -0.7752]])
+batch 0 loss: 0.6375356912612915
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2314, -0.2592],
+        [ 0.3254, -0.2212],
+        [ 1.1402, -0.3483],
+        [ 0.2997, -0.2926]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 64 val loss: 0.8691393733024597
+train batch 0 pred: tensor([[-0.5349, -0.0931],
+        [ 1.0441, -0.2993],
+        [ 0.3894,  0.0477],
+        [ 0.8050,  0.0459],
+        [-0.7029, -0.1473]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.7752],
+        [ 0.0000, -1.1628],
+        [ 0.7092,  0.0000],
+        [ 1.4184,  0.0000],
+        [-1.4184, -1.1628]])
+batch 0 loss: 0.4962282180786133
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2315, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1402, -0.3483],
+        [ 0.2996, -0.2926]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 65 val loss: 0.8691314458847046
+train batch 0 pred: tensor([[ 0.0083, -0.0747],
+        [ 0.0298, -0.1198],
+        [ 0.1071,  0.0396],
+        [-0.0128,  0.0572],
+        [ 0.1035,  0.0814]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -0.3876],
+        [ 0.0000, -1.1628],
+        [-0.7092,  0.3876],
+        [ 0.0000,  0.0000],
+        [ 0.0000, -0.7752]])
+batch 0 loss: 0.6780351996421814
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3483],
+        [ 0.2996, -0.2926]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 66 val loss: 0.8691285848617554
+train batch 0 pred: tensor([[ 0.4459,  0.0689],
+        [-0.2438, -0.0739],
+        [-0.0921,  0.0461],
+        [ 1.4799, -0.2664],
+        [ 0.5079, -0.3148]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.7752],
+        [-0.7092, -0.7752],
+        [-0.7092,  1.5504],
+        [ 1.4184, -1.5504],
+        [ 1.4184, -0.3876]])
+batch 0 loss: 0.9472198486328125
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 67 val loss: 0.869126558303833
+train batch 0 pred: tensor([[ 0.0735,  0.0421],
+        [-0.0451,  0.0210],
+        [-0.3039,  0.0152],
+        [-0.1621, -0.0621],
+        [-0.4521, -0.3020]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.3876],
+        [-0.7092,  1.5504],
+        [-1.4184,  0.0000],
+        [ 0.0000,  1.1628],
+        [-0.7092, -1.5504]])
+batch 0 loss: 0.9514138698577881
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 68 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.1009, -0.0049],
+        [ 0.3829,  0.0702],
+        [ 0.5021, -0.0528],
+        [-0.3434,  0.0006],
+        [-0.1974,  0.0419]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.7092, -0.7752],
+        [-1.4184, -0.3876],
+        [-1.4184,  1.1628]])
+batch 0 loss: 0.824126124382019
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 69 val loss: 0.8691257238388062
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.0000, -1.1628],
+        [ 1.4184,  0.0000],
+        [-1.4184,  0.7752],
+        [ 0.7092, -0.7752],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  1.1628],
+        [ 0.0000,  1.1628],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.1628],
+        [ 0.7092,  1.5504],
+        [ 1.4184, -0.3876],
+        [ 1.4184,  0.3876],
+        [-0.7092,  0.7752],
+        [ 1.4184,  1.5504],
+        [-1.4184, -0.7752],
+        [ 1.4184, -1.1628]])
+train batch 0 pred: tensor([[ 0.2841, -0.1089],
+        [ 0.8051,  0.0459],
+        [-0.3796, -0.1279],
+        [ 0.5021, -0.0528],
+        [-0.0128,  0.0572]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000, -1.1628],
+        [ 1.4184,  0.0000],
+        [-1.4184,  0.7752],
+        [ 0.7092, -0.7752],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.6338111758232117
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 70 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.3833, -0.0162],
+        [-0.3825, -0.1784],
+        [ 0.5246,  0.0223],
+        [ 0.5079, -0.3148],
+        [-0.3728,  0.0145]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184,  0.3876],
+        [-1.4184, -1.5504],
+        [ 1.4184,  1.5504],
+        [ 1.4184, -0.3876],
+        [-1.4184,  1.5504]])
+batch 0 loss: 0.7786328792572021
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 71 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.1315, -0.0039],
+        [ 0.5239, -0.0334],
+        [ 0.1785,  0.0842],
+        [-0.2876,  0.0237],
+        [ 0.1855, -0.2145]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.7752],
+        [ 1.4184,  1.1628],
+        [ 0.0000,  1.5504],
+        [-1.4184,  0.0000],
+        [-1.4184, -1.5504]])
+batch 0 loss: 0.9211037158966064
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 72 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.3389,  0.0191],
+        [ 0.3988,  0.0330],
+        [-0.4313, -0.2006],
+        [ 0.3026, -0.1865],
+        [-0.3192, -0.1382]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -0.3876],
+        [ 1.4184,  0.3876],
+        [-1.4184, -0.3876],
+        [-0.7092, -1.1628],
+        [-0.7092, -1.1628]])
+batch 0 loss: 0.8121507167816162
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 73 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.6960, -0.1598],
+        [ 0.4845,  0.0363],
+        [-0.0128,  0.0572],
+        [ 0.4270,  0.0036],
+        [ 0.5079, -0.3148]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.7752],
+        [ 0.7092,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  0.7752],
+        [ 1.4184, -0.3876]])
+batch 0 loss: 0.6733865141868591
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 74 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.5079, -0.3148],
+        [ 0.3799, -0.0153],
+        [ 0.6063, -0.0389],
+        [-0.4404, -0.2268],
+        [ 0.1593,  0.1057]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -0.3876],
+        [ 0.7092,  1.5504],
+        [ 1.4184,  1.5504],
+        [-1.4184, -1.5504],
+        [ 0.0000,  1.1628]])
+batch 0 loss: 0.7083711624145508
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 75 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.0781,  0.0382],
+        [ 1.4943, -0.2752],
+        [-0.0128,  0.0572],
+        [-0.0128,  0.0572],
+        [ 0.5951, -0.1231]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.7752],
+        [ 1.4184, -1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  0.3876]])
+batch 0 loss: 0.8187258243560791
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 76 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.2697,  0.0417],
+        [-0.4878, -0.3815],
+        [ 0.3893,  0.0477],
+        [ 0.8924, -0.0759],
+        [-0.1035, -0.0363]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  1.1628],
+        [-1.4184, -1.1628],
+        [ 0.7092,  0.0000],
+        [ 1.4184, -1.1628],
+        [-0.7092,  0.0000]])
+batch 0 loss: 1.0011844635009766
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 77 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.8386,  0.0418],
+        [-0.4521, -0.3020],
+        [-0.1506,  0.0712],
+        [ 0.3746,  0.0032],
+        [ 0.5423, -0.0049]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  1.5504],
+        [-0.7092, -1.5504],
+        [-0.7092,  0.0000],
+        [ 0.7092,  0.0000],
+        [ 1.4184,  0.7752]])
+batch 0 loss: 0.6568870544433594
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 78 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.1631,  0.0570],
+        [ 0.1034,  0.0815],
+        [ 0.3392, -0.0022],
+        [ 0.5857, -0.1092],
+        [ 0.6661, -0.0584]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.7752],
+        [ 0.0000, -0.7752],
+        [ 0.7092,  0.0000],
+        [ 1.4184, -0.3876],
+        [ 1.4184,  1.5504]])
+batch 0 loss: 0.6054959893226624
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 79 val loss: 0.8691257238388062
+pred shape: torch.Size([16, 2])
+label: tensor([[ 0.7092,  0.7752],
+        [ 0.0000, -1.5504],
+        [ 0.7092, -1.5504],
+        [-1.4184,  0.0000],
+        [ 0.7092, -1.1628],
+        [-1.4184,  0.3876],
+        [ 1.4184, -1.1628],
+        [ 0.0000, -1.5504],
+        [ 1.4184, -1.1628],
+        [-1.4184,  0.0000],
+        [ 0.7092,  1.1628],
+        [ 1.4184,  1.1628],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -0.3876],
+        [-0.7092,  0.0000],
+        [-1.4184, -0.7752]])
+train batch 0 pred: tensor([[ 0.2379, -0.0247],
+        [ 0.0961,  0.0427],
+        [-0.0669, -0.2009],
+        [-0.2876,  0.0237],
+        [ 0.1574, -0.0106]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.7752],
+        [ 0.0000, -1.5504],
+        [ 0.7092, -1.5504],
+        [-1.4184,  0.0000],
+        [ 0.7092, -1.1628]])
+batch 0 loss: 0.7471894025802612
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 80 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.0418,  0.0806],
+        [-0.2876,  0.0237],
+        [-0.3155, -0.0198],
+        [-0.3796, -0.1279],
+        [-0.0781,  0.0382]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  1.1628],
+        [-1.4184,  0.0000],
+        [-0.7092, -1.1628],
+        [-1.4184,  0.7752],
+        [-0.7092,  0.7752]])
+batch 0 loss: 0.5045826435089111
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 81 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.0611, -0.0418],
+        [-0.0133,  0.0391],
+        [ 0.2225,  0.0974],
+        [-0.2736, -0.0390],
+        [-0.1004,  0.0139]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -0.7752],
+        [-0.7092,  0.7752],
+        [ 0.0000,  1.5504],
+        [-1.4184,  1.5504],
+        [-0.7092,  1.5504]])
+batch 0 loss: 0.9044793844223022
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 82 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.4878, -0.3815],
+        [ 0.1302,  0.0062],
+        [-0.1309,  0.0419],
+        [-0.2365, -0.1086],
+        [-0.0128,  0.0572]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -1.1628],
+        [ 0.0000,  0.3876],
+        [-0.7092, -0.3876],
+        [-1.4184, -1.1628],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.6603246927261353
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 83 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.2352, -0.1628],
+        [-0.2876,  0.0237],
+        [-0.0128,  0.0572],
+        [ 0.2697,  0.0417],
+        [-0.3391, -0.1387]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -1.5504],
+        [-1.4184,  0.0000],
+        [ 0.0000,  0.0000],
+        [ 0.7092,  1.1628],
+        [-1.4184,  0.3876]])
+batch 0 loss: 0.96796053647995
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 84 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.4250,  0.0429],
+        [-0.1104, -0.1362],
+        [ 0.0418,  0.0806],
+        [ 1.5017, -0.2835],
+        [-0.0128,  0.0572]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092,  0.3876],
+        [ 0.0000, -0.7752],
+        [-0.7092,  1.1628],
+        [-0.7092, -1.5504],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.7419562339782715
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 85 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.3966, -0.2392],
+        [ 0.1361,  0.0156],
+        [-0.0128,  0.0572],
+        [ 0.3829,  0.0702],
+        [ 0.3622, -0.0730]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -1.5504],
+        [ 0.0000,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -1.1628],
+        [ 0.7092, -0.7752]])
+batch 0 loss: 0.6228359937667847
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 86 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.5741, -0.0238],
+        [-0.0128,  0.0572],
+        [ 0.4942, -0.0926],
+        [ 0.3799, -0.0153],
+        [ 0.2352, -0.1628]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184, -1.1628],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  0.7752],
+        [ 0.7092,  1.5504],
+        [-1.4184, -1.5504]])
+batch 0 loss: 0.8211894631385803
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 87 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.0128,  0.0572],
+        [-0.0092, -0.0865],
+        [ 0.3622, -0.0730],
+        [-0.0128,  0.0572],
+        [ 0.3528,  0.0577]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [ 0.7092, -1.5504],
+        [ 0.7092, -0.7752],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -0.3876]])
+batch 0 loss: 0.6117568016052246
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 88 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.1555,  0.0562],
+        [ 0.1149,  0.0120],
+        [ 0.3829,  0.0702],
+        [-0.2736, -0.0390],
+        [ 0.8051,  0.0459]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  1.1628],
+        [ 0.0000, -0.3876],
+        [ 0.7092, -1.1628],
+        [-1.4184,  1.5504],
+        [ 1.4184,  0.0000]])
+batch 0 loss: 0.7024446129798889
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 89 val loss: 0.8691257238388062
+pred shape: torch.Size([16, 2])
+label: tensor([[-0.7092, -1.5504],
+        [ 1.4184, -0.3876],
+        [ 0.0000,  1.5504],
+        [ 1.4184,  0.7752],
+        [-0.7092,  1.5504],
+        [-1.4184,  1.5504],
+        [ 0.0000,  0.7752],
+        [ 0.0000,  1.1628],
+        [-0.7092,  0.7752],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  0.7752],
+        [ 0.0000,  0.0000],
+        [ 1.4184, -0.7752],
+        [-1.4184, -1.5504],
+        [-0.7092,  0.0000],
+        [-1.4184, -0.3876]])
+train batch 0 pred: tensor([[-0.4521, -0.3020],
+        [ 0.5857, -0.1092],
+        [ 0.2225,  0.0974],
+        [ 0.5423, -0.0049],
+        [-0.0451,  0.0210]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092, -1.5504],
+        [ 1.4184, -0.3876],
+        [ 0.0000,  1.5504],
+        [ 1.4184,  0.7752],
+        [-0.7092,  1.5504]])
+batch 0 loss: 0.6970089673995972
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 90 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.6063, -0.0389],
+        [-0.0128,  0.0572],
+        [ 0.6661, -0.0584],
+        [-0.6150, -0.1636],
+        [ 0.5239, -0.0334]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 1.4184,  1.5504],
+        [-1.4184,  0.3876],
+        [ 1.4184,  1.1628]])
+batch 0 loss: 0.7521474361419678
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 91 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.2537, -0.1084],
+        [ 0.1302,  0.0062],
+        [-0.7031, -0.1473],
+        [ 0.4942, -0.0926],
+        [-0.2753, -0.0800]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -0.7752],
+        [ 0.0000,  0.3876],
+        [-1.4184, -1.1628],
+        [ 1.4184,  0.7752],
+        [-1.4184, -0.7752]])
+batch 0 loss: 0.6669763922691345
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 92 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.4878, -0.3815],
+        [-0.3391, -0.1387],
+        [-0.0669, -0.2009],
+        [ 0.4459,  0.0689],
+        [ 0.1177, -0.0067]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -1.1628],
+        [-1.4184,  0.3876],
+        [ 0.7092, -1.5504],
+        [ 0.7092, -0.7752],
+        [ 0.7092, -1.1628]])
+batch 0 loss: 0.6145055294036865
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 93 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.1104, -0.1362],
+        [-0.2218,  0.0101],
+        [-0.0128,  0.0572],
+        [ 0.4004, -0.0071],
+        [ 0.3367,  0.0057]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000, -0.7752],
+        [-1.4184,  1.1628],
+        [ 0.0000,  0.0000],
+        [ 0.7092, -0.3876],
+        [ 0.7092,  0.3876]])
+batch 0 loss: 0.7503151893615723
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 94 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.0293, -0.2138],
+        [-0.3192, -0.1382],
+        [ 0.8924, -0.0759],
+        [-0.2926, -0.0063],
+        [ 1.4799, -0.2664]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-0.7092,  0.7752],
+        [-0.7092, -1.1628],
+        [ 1.4184, -1.1628],
+        [-1.4184, -0.7752],
+        [ 1.4184, -1.5504]])
+batch 0 loss: 0.8903082609176636
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 95 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.4270,  0.0036],
+        [-0.3434,  0.0006],
+        [-0.1974,  0.0419],
+        [ 0.0293, -0.2138],
+        [-0.1631,  0.0570]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 1.4184,  0.7752],
+        [-1.4184, -0.3876],
+        [-1.4184,  1.1628],
+        [-0.7092,  0.7752],
+        [-0.7092,  0.7752]])
+batch 0 loss: 0.6728270649909973
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 96 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[-0.0128,  0.0572],
+        [-0.1974,  0.0419],
+        [-0.0128,  0.0572],
+        [ 0.0115, -0.0209],
+        [ 1.5017, -0.2835]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.0000,  0.0000],
+        [-1.4184,  1.1628],
+        [ 0.0000,  0.0000],
+        [-0.7092,  0.0000],
+        [-0.7092, -1.5504]])
+batch 0 loss: 0.6645745038986206
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 97 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 0.1177, -0.0067],
+        [ 0.5239, -0.0334],
+        [-0.4335, -0.1560],
+        [ 0.1293, -0.0520],
+        [-0.0128,  0.0572]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[ 0.7092, -1.1628],
+        [ 1.4184,  1.1628],
+        [-1.4184,  1.5504],
+        [ 0.0000,  0.0000],
+        [ 0.0000,  0.0000]])
+batch 0 loss: 0.6282851696014404
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 98 val loss: 0.8691257238388062
+train batch 0 pred: tensor([[ 1.8554e-01, -2.1447e-01],
+        [ 3.8287e-01,  7.0222e-02],
+        [-6.1495e-01, -1.6363e-01],
+        [-1.2837e-02,  5.7184e-02],
+        [-1.7651e-01,  5.9663e-04]], device='cuda:0', grad_fn=<SliceBackward0>)
+train batch 0 label: tensor([[-1.4184, -1.5504],
+        [ 0.7092, -1.1628],
+        [-1.4184,  0.3876],
+        [ 0.0000,  0.0000],
+        [-0.7092, -0.3876]])
+batch 0 loss: 0.6679957509040833
+step 0
+Loaded 2 validation batches, batch size 16
+val batch 0 pred: tensor([[ 0.5461, -0.1931],
+        [-0.2316, -0.2592],
+        [ 0.3254, -0.2213],
+        [ 1.1403, -0.3484],
+        [ 0.2996, -0.2927]], device='cuda:0')
+val batch 0 label: tensor([[ 0.7092,  0.7752],
+        [-1.4184,  1.1628],
+        [-0.7092, -0.7752],
+        [ 0.7092, -1.1628],
+        [ 0.0000, -0.3876]])
+Epoch 99 val loss: 0.8691257238388062
+all checkpoints saved to checkpoints/upgraded-linear-probe/A124-no-temporal-linear-179750_2026-04-30_14-11-54
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mA124-no-temporal-linear-179750[0m at: [34mhttps://wandb.ai/aditirai2020-new-york-university/physics-jepa/runs/oxzwztvp[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20260430_141058-oxzwztvp/logs[0m
